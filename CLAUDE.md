@@ -27,11 +27,27 @@ npm test
 - **Every change works at phone width.** Layouts wrap with flex/grid `auto-fit`; nothing scrolls sideways except the comparison table, in its own box.
 - `NEXT_PUBLIC_APP_STORE_URL` flips every App Store button from "Coming soon" to a download link.
 
-## Version bump (required for every change)
+## Test
 
-`package.json`: patch for fixes and copy, minor for new sections, major for a redesign. Write the release note in `changelog/web-<version>.json` (see `changelog/README.md`); never publish it from a feature.
+- **Build:** `npm run build`. **Test:** `npm test`.
+- **Coverage:** keep the existing suites green; add or update tests for changed components and keys.
+- **Live checks:** none; a visual check at phone width for layout changes.
+- **Extra checks:** `npm run lint` and `npx knip` (no orphaned files or exports).
+
+## Version bump
+
+`package.json`: patch for fixes and copy, minor for new sections, major for a redesign.
+
+## Release notes
+
+Authored as `changelog/web-<version>.json` (see `changelog/README.md`) in the same change; never published from a feature.
 
 ## Git workflow
+
+- **Base branch:** `main` (production, Vercel). **Working branch:** `develop`.
+- **How changes land:** `PR + auto-merge`: PR from `develop` to `main`, then `gh pr merge develop --auto --merge`.
+- **When to push:** immediately after build, lint and tests pass.
+- **Commit rules:** `type: summary` messages; stage specific files; no AI attribution.
 
 `main` is production (Vercel). Never commit to `main`; never add AI attribution to commits.
 
