@@ -3,6 +3,9 @@ name: CI
 on:
   push:
     branches: [main, develop, 'feature/**']
+  # A Dependabot security PR targets main and needs the required check there.
+  pull_request:
+    branches: [main]
 
 jobs:
   ci:
