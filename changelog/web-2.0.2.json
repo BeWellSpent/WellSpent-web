@@ -1,0 +1,11 @@
+{
+  "component": "web",
+  "version": "2.0.2",
+  "items": [
+    {
+      "changeType": "fixed",
+      "summaryEn": "The website now sends standard browser security headers and uses updated, patched dependencies.",
+      "summaryEs": "El sitio ahora envía los encabezados de seguridad estándar del navegador y usa dependencias actualizadas y corregidas."
+    }
+  ]
+}
